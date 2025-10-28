@@ -1,0 +1,591 @@
+/* Custom Properties */
+:root {
+    --bg-color: #0A0A0A; /* Dark Black */
+    --navy-color: #000033; /* Deep Navy Accent */
+    --accent-color: #007FFF; /* Electric Blue */
+    --text-color: #FFFFFF;
+    --light-color: #CCCCCC;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    text-decoration: none;
+    outline: none;
+    border: none;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg-color);
+    color: var(--text-color);
+}
+
+section {
+    min-height: 100vh;
+    padding: 10rem 9% 2rem;
+}
+
+/* Header & Navigation (No Change) */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1.5rem 9%;
+    background: var(--navy-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
+}
+
+.logo {
+    font-size: 2rem;
+    color: var(--text-color);
+    font-weight: 700;
+}
+
+.logo .accent {
+    color: var(--accent-color);
+}
+
+.navbar a {
+    font-size: 1rem;
+    color: var(--light-color);
+    margin-left: 2.5rem;
+    transition: 0.3s;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: var(--accent-color);
+}
+
+/* Home Section (No Change) */
+.home {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--bg-color);
+}
+
+.home-content h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.home-content h3 {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.home-content h3 .typing-text {
+    color: var(--accent-color);
+}
+
+.home-content p {
+    font-size: 1rem;
+    margin: 1.5rem 0 2.5rem;
+}
+
+.home-image img {
+    width: 25vw;
+    border-radius: 5px;
+    box-shadow: 0 0 2rem var(--accent-color);
+    transition: 0.5s;
+}
+
+.home-image img:hover {
+    box-shadow: 0 0 3rem var(--accent-color);
+}
+
+/* Social Media Icons (No Change) */
+.social-media a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: transparent;
+    border: 0.15rem solid var(--accent-color);
+    border-radius: 50%;
+    font-size: 1.2rem;
+    color: var(--accent-color);
+    margin-right: 1rem;
+    transition: 0.5s;
+}
+
+.social-media a:hover {
+    background: var(--accent-color);
+    color: var(--bg-color);
+    box-shadow: 0 0 1rem var(--accent-color);
+}
+
+/* Button Styling (No Change) */
+.btn {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    background: var(--accent-color);
+    border-radius: 0.5rem;
+    box-shadow: 0 0 1rem var(--accent-color);
+    font-size: 1rem;
+    color: var(--bg-color);
+    letter-spacing: 0.05rem;
+    font-weight: 600;
+    transition: 0.5s;
+    margin-top: 1rem;
+}
+
+.btn:hover {
+    box-shadow: none;
+}
+
+/* Common Section Styling (No Change) */
+.heading {
+    text-align: center;
+    font-size: 3rem;
+    margin-bottom: 3rem;
+}
+.heading .accent {
+    color: var(--accent-color);
+}
+
+/* About Section (No Change) */
+.about {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--navy-color);
+}
+
+.about-content {
+    max-width: 800px;
+}
+
+.about-content h3 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.about-content p {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+    color: var(--light-color);
+}
+
+/* Skill Bars (No Change) */
+.skills-container {
+    margin-top: 2rem;
+}
+
+.skills-container h4 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--accent-color);
+}
+
+.skill-bar {
+    margin-bottom: 1rem;
+}
+
+.skill-bar p {
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+    color: var(--text-color);
+}
+
+.bar-progress {
+    height: 0.5rem;
+    background: var(--bg-color);
+    border-radius: 0.25rem;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Skill Level Widths (Pure CSS, No Inline) */
+.bar-progress[data-skill-level]::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background: var(--accent-color);
+    border-radius: 0.25rem;
+}
+.bar-progress[data-skill-level="95"]::after { width: 95%; }
+.bar-progress[data-skill-level="80"]::after { width: 80%; }
+.bar-progress[data-skill-level="75"]::after { width: 75%; }
+
+
+/* Services Section (No Change) */
+.services {
+    background: var(--bg-color);
+}
+.services-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.service-box {
+    flex: 1 1 300px;
+    background: var(--navy-color);
+    padding: 3rem 2rem 4rem;
+    border-radius: 1rem;
+    text-align: center;
+    border: 0.15rem solid var(--navy-color);
+    transition: 0.5s ease;
+}
+
+.service-box:hover {
+    border-color: var(--accent-color);
+    transform: scale(1.05);
+}
+
+.service-box i {
+    font-size: 3rem;
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+}
+
+.service-box h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.service-box p {
+    font-size: 0.9rem;
+    color: var(--light-color);
+}
+
+/* Portfolio/Case Studies Section (UPDATED for Detailed View) */
+.portfolio {
+    background: var(--navy-color);
+}
+
+.sub-heading {
+    text-align: center;
+    font-size: 1.2rem;
+    margin-bottom: 3rem;
+    color: var(--light-color);
+}
+
+/* Container for detailed Case Study boxes (used Flexbox for stacking) */
+.case-study-box {
+    position: relative;
+    border-radius: 1rem;
+    box-shadow: 0 0 1rem rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    display: flex; /* Use flex to put image and text side-by-side */
+    margin-bottom: 4rem; /* More space between detailed studies */
+    background: var(--bg-color);
+    border: 1px solid var(--navy-color);
+}
+
+/* Alternate layout for odd boxes (Image on Right) */
+.case-study-box:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.case-study-box img {
+    width: 40%; 
+    height: auto;
+    max-height: 400px; /* Limits the height of the image */
+    object-fit: cover;
+}
+
+.case-study-layer {
+    padding: 2rem;
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.case-study-layer h3 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    color: var(--accent-color);
+}
+
+.case-study-layer h4 {
+    font-size: 1.1rem;
+    margin-top: 1rem;
+    color: var(--text-color);
+}
+
+.case-study-layer p {
+    font-size: 0.9rem;
+    color: var(--light-color);
+    margin-top: 0.5rem;
+}
+
+.tech-used {
+    font-size: 0.85rem;
+    color: var(--accent-color);
+    margin-top: 1.5rem;
+    font-weight: 600;
+}
+
+.case-study-layer a {
+    position: absolute; /* Relative to the .case-study-box */
+    bottom: 2rem;
+    right: 2rem;
+    width: 3rem;
+    height: 3rem;
+    background: var(--accent-color);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    color: var(--bg-color);
+}
+
+/* Testimonials (No Change) */
+.testimonials {
+    background: var(--bg-color);
+}
+
+.testimonial-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.testimonial-box {
+    flex: 1 1 450px;
+    background: var(--navy-color);
+    padding: 2rem;
+    border-radius: 1rem;
+    border: 0.1rem solid var(--navy-color);
+    transition: 0.5s;
+}
+
+.testimonial-box:hover {
+    border-color: var(--accent-color);
+}
+
+.testimonial-box i {
+    font-size: 2rem;
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+}
+
+.testimonial-box p {
+    font-size: 1rem;
+    color: var(--light-color);
+    margin-bottom: 1.5rem;
+    font-style: italic;
+}
+
+.testimonial-box h4 {
+    font-size: 1.2rem;
+    color: var(--accent-color);
+}
+
+
+/* Contact Section (No Change) */
+.contact form {
+    max-width: 70rem;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.input-box {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.input-box input,
+.contact form textarea {
+    width: 49%;
+    padding: 1.2rem;
+    font-size: 1rem;
+    color: var(--text-color);
+    background: var(--navy-color);
+    border-radius: 0.8rem;
+    margin-bottom: 1.5rem;
+    resize: none;
+}
+
+.contact form textarea {
+    width: 100%;
+}
+
+.send-btn {
+    margin-top: 0;
+    cursor: pointer;
+}
+
+/* Footer (No Change) */
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 2rem 9%;
+    background: var(--navy-color);
+}
+
+.footer p {
+    font-size: 0.9rem;
+    color: var(--light-color);
+}
+
+.footer-iconTop a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.8rem;
+    background: var(--accent-color);
+    border-radius: 0.8rem;
+    transition: 0.5s ease;
+}
+
+.footer-iconTop a i {
+    font-size: 1.5rem;
+    color: var(--bg-color);
+}
+
+/* --- Chatbot Styling --- */
+
+/* Floating Chat Icon */
+.chat-icon {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 3.5rem;
+    height: 3.5rem;
+    background: var(--accent-color);
+    color: var(--bg-color);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.4);
+    z-index: 1000;
+    transition: 0.3s;
+}
+
+.chat-icon:hover {
+    transform: scale(1.1);
+}
+
+/* Chat Window */
+.chat-window {
+    position: fixed;
+    bottom: 6rem;
+    right: 2rem;
+    width: 350px;
+    height: 450px;
+    background: var(--bg-color);
+    border: 1px solid var(--navy-color);
+    border-radius: 0.8rem;
+    box-shadow: 0 0 2rem rgba(0, 0, 0, 0.6);
+    z-index: 1000;
+    display: none; /* Initially hidden, JS will show it */
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.chat-header {
+    background: var(--navy-color);
+    color: var(--text-color);
+    padding: 0.8rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top-left-radius: 0.8rem;
+    border-top-right-radius: 0.8rem;
+}
+
+.chat-header h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.close-chat {
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--light-color);
+    transition: 0.2s;
+}
+
+.close-chat:hover {
+    color: var(--accent-color);
+}
+
+.chat-body {
+    flex-grow: 1;
+    padding: 1rem;
+    overflow-y: auto;
+    background: var(--bg-color);
+}
+
+/* Chat Messages */
+.message {
+    font-size: 0.9rem;
+    padding: 0.6rem 0.8rem;
+    border-radius: 1rem;
+    margin-bottom: 0.7rem;
+    max-width: 80%;
+    line-height: 1.4;
+}
+
+.bot-message {
+    background: var(--navy-color);
+    color: var(--text-color);
+    margin-right: auto;
+    border-bottom-left-radius: 0;
+}
+
+.user-message {
+    background: var(--accent-color);
+    color: var(--bg-color);
+    margin-left: auto;
+    border-bottom-right-radius: 0;
+}
+
+/* Chat Input Area */
+.chat-footer {
+    display: flex;
+    padding: 0.8rem 1rem;
+    background: var(--navy-color);
+}
+
+.chat-footer input {
+    flex-grow: 1;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    margin-right: 0.5rem;
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-size: 1rem;
+}
+
+.chat-footer button {
+    background: var(--accent-color);
+    color: var(--bg-color);
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.8rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.chat-footer button:hover {
+    opacity: 0.9;
+}
